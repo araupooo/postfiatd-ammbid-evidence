@@ -1,0 +1,254 @@
+{
+  "cases": [
+    {
+      "case": "tx_format_type39_delegatable_required_optional_fields",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "flags_universal_only_mask",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "feature_amm_off_disabled",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "fix_universal_number_off_disabled",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "both_features_on_reaches_preflight",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_same_issue_bad_tokens",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_bad_currency_asset_rejected",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_xrp_nonzero_issuer_bad_issuer",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_bidmin_zero_bad_amount",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_bidmax_negative_bad_amount",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_bid_amount_wrong_issue_passes_preflight",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_auth_accounts_five_malformed",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_auth_accounts_four_ok",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_auth_duplicate_malformed_fixammv13",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_auth_self_malformed_fixammv13",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preflight_auth_duplicate_ok_without_fixammv13",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_no_amm_ter_no_amm",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_empty_pool_tec_amm_empty",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_auth_account_missing_ter_no_account",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_not_lp_invalid_tokens",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_bidmin_wrong_issue_bad_tokens",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_bidmax_wrong_issue_bad_tokens",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_bidmin_above_holds_invalid",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_bidmax_at_pool_balance_invalid",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_bidmin_equal_holds_ok",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_bidmin_above_bidmax_invalid",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "preclaim_bidmin_equal_bidmax_ok",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_empty_slot_min_price_burnt_no_refund",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_expired_slot_treated_empty",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_tailing_slot19_treated_empty_no_refund",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_owner_account_missing_treated_empty",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_bidmin_raises_pay_price_empty_slot",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_bidmax_below_computed_amm_failed",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_both_bounds_pay_max_of_computed_and_min",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_both_bounds_computed_above_max_failed",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_pay_above_lp_holds_invalid_tokens",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_slot0_price_105pct_plus_min_refund_95pct",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_slot10_decay_formula",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_slot18_last_refunding_interval",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_occupied_bidmax_below_computed_failed_no_refund",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_refund_send_failure_passthrough_sandbox_discarded",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_redeem_failure_passthrough_sandbox_discarded",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_slot_update_fields_expiration_price_discount",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_zero_trading_fee_discounted_fee_absent",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_no_auth_accounts_field_absent",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_amm_internal",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_auction_slot_internal_with_fix",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_missing_auction_slot_made_present_without_fix",
+      "detail": "ok",
+      "pass": true
+    },
+    {
+      "case": "apply_time_slot_boundaries",
+      "detail": "ok",
+      "pass": true
+    }
+  ],
+  "digest": "5f3c38660784f83e5288e8a6dd6b0c296ca520ed66935e1a3d4f9f47c3e9d41a",
+  "overall_pass": true,
+  "passed": 49,
+  "pin": "0085a1ff885d6a446369cf73a4430f75af22be55",
+  "total": 49
+}
