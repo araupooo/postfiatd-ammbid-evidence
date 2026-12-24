@@ -1,0 +1,16 @@
+$ git clone pack8 clone-ammbid
+$ cd clone-ammbid && git rev-parse HEAD
+e7e6ca9065bf881a30b7061efe1a9f876492132c
+$ python3 evidence/2026-12-25-ammbid/harness/model.py > /tmp/harness-out.json 2>/tmp/harness-err.log; echo exit:$?; cat /tmp/harness-err.log
+exit:0
+HARNESS PASS: 49/49 cases passed
+digest: 5f3c38660784f83e5288e8a6dd6b0c296ca520ed66935e1a3d4f9f47c3e9d41a
+$ cd evidence/2026-12-25-ammbid && sha256sum -c MANIFEST.sha256
+REPORT.md: OK
+INDEX.md: OK
+harness/model.py: OK
+scripts/verify-upstream-pin.sh: OK
+logs/harness.json: OK
+logs/harness.log: OK
+clean-clone-transcript.txt: OK
+CLEAN CLONE PASS
