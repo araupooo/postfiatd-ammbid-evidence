@@ -1,0 +1,14 @@
+name: tamper-abort-expected-failure
+on:
+  workflow_dispatch:
+jobs:
+  tamper-abort:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify manifest after one-byte tamper (expected failure)
+        run: |
+          cp -r evidence/2026-12-25-ammbid /tmp/tamper-abort
+          printf 'X' >> /tmp/tamper-abort/REPORT.md
+          cd /tmp/tamper-abort
+          sha256sum -c MANIFEST.sha256

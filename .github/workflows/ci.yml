@@ -1,0 +1,40 @@
+name: evidence
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Harness
+        run: |
+          python3 evidence/2026-12-25-ammbid/harness/model.py > harness-output.json
+          python3 -c "import json; d=json.load(open('harness-output.json')); assert d['overall_pass'], d; print(d['passed'], '/', d['total'], d['digest'])"
+      - name: Upstream pin
+        run: bash evidence/2026-12-25-ammbid/scripts/verify-upstream-pin.sh
+      - name: Manifest
+        working-directory: evidence/2026-12-25-ammbid
+        run: sha256sum -c MANIFEST.sha256
+      - name: Tamper detection
+        run: |
+          rm -rf /tmp/tamper-check
+          cp -r evidence/2026-12-25-ammbid /tmp/tamper-check
+          printf 'X' >> /tmp/tamper-check/REPORT.md
+          cd /tmp/tamper-check
+          if sha256sum -c MANIFEST.sha256; then
+            echo "tamper not detected"
+            exit 1
+          fi
+          echo "tamper detected as expected"
+      - name: Clean clone at this commit
+        run: |
+          rm -rf /tmp/clean-clone-check
+          git clone "https://github.com/${{ github.repository }}.git" /tmp/clean-clone-check
+          cd /tmp/clean-clone-check
+          git checkout "${{ github.sha }}"
+          test "$(git rev-parse HEAD)" = "${{ github.sha }}"
+          python3 evidence/2026-12-25-ammbid/harness/model.py > /dev/null
+          cd evidence/2026-12-25-ammbid
+          sha256sum -c MANIFEST.sha256
+          echo "clean clone pass at ${{ github.sha }}"
